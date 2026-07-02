@@ -9,12 +9,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gridlock — Stacking Battle</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Inter', sans-serif;
-      background-color: #111118;
-      color: #e2e8f0;
+      background-color: #09090b;
+      color: #f4f4f5;
     }
     .font-title {
       font-family: 'Space Grotesk', sans-serif;
@@ -22,7 +22,11 @@
     .font-mono {
       font-family: 'JetBrains Mono', monospace;
     }
-    /* Falling shapes CSS animation for landing */
+    .bg-grid {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    /* Falling shapes CSS animation for landing - modern high contrast style */
     .shape-container {
       position: absolute;
       top: 0; left: 0; width: 100%; height: 100%;
@@ -32,9 +36,9 @@
     }
     .falling-shape {
       position: absolute;
-      background: rgba(192, 132, 252, 0.08);
-      animation: fall 16s linear infinite;
-      border: 1.5px solid rgba(192, 132, 252, 0.15);
+      background: rgba(255, 255, 255, 0.03);
+      animation: fall 18s linear infinite;
+      border: 1.5px solid rgba(255, 255, 255, 0.06);
     }
     @keyframes fall {
       0% {
@@ -48,39 +52,39 @@
         opacity: 0;
       }
     }
-    /* Custom scrollbar */
+    /* Custom scrollbar matching Swiss style */
     ::-webkit-scrollbar {
-      width: 6px;
+      width: 4px;
     }
     ::-webkit-scrollbar-track {
-      background: #111118;
+      background: #09090b;
     }
     ::-webkit-scrollbar-thumb {
-      background: #1e1b4b;
-      border-radius: 3px;
+      background: #27272a;
+      border-radius: 0px;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between overflow-x-hidden relative">
+<body class="min-h-screen flex flex-col justify-between overflow-x-hidden relative bg-grid">
 
   <!-- Floating background shapes for non-game screens -->
   <div id="landing-shapes" class="shape-container"></div>
 
   <!-- Header / Navigation -->
-  <header class="border-b border-white/5 bg-slate-950/40 backdrop-blur-md sticky top-0 z-50 px-4 py-3">
+  <header class="border-b-2 border-white/10 bg-[#09090b]/90 backdrop-blur-md sticky top-0 z-50 px-6 py-4">
     <div class="max-w-7xl mx-auto flex items-center justify-between">
-      <div class="flex items-center gap-2 cursor-pointer" onclick="showView('lobby')">
-        <div class="w-8 h-8 rounded bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center font-bold font-title text-white tracking-tighter">G</div>
-        <span class="text-xl font-bold font-title tracking-tight text-white">GRID<span class="text-purple-400">LOCK</span></span>
+      <div class="flex items-center gap-3 cursor-pointer select-none" onclick="showView('lobby')">
+        <div class="w-10 h-10 border-2 border-white flex items-center justify-center font-bold text-xl text-white font-title tracking-tighter">G</div>
+        <span class="text-xl font-bold font-title tracking-wider text-white uppercase">Grid<span class="opacity-50 font-light">Lock</span></span>
       </div>
       
       <!-- Wallet indicator -->
-      <div class="flex items-center gap-3">
-        <div id="network-badge" class="hidden items-center gap-1.5 bg-green-500/10 text-green-400 text-xs px-2 py-1 rounded-full border border-green-500/20">
-          <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+      <div class="flex items-center gap-4">
+        <div id="network-badge" class="hidden items-center gap-1.5 bg-white/5 text-white text-xs px-3 py-1 border border-white/15 font-mono uppercase tracking-wider">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
           Celo
         </div>
-        <div id="wallet-pill" class="hidden text-xs font-mono bg-indigo-950/60 border border-indigo-800/50 text-indigo-300 px-3 py-1.5 rounded-lg">
+        <div id="wallet-pill" class="hidden text-xs font-mono bg-white/5 border border-white/15 text-white px-3 py-1.5 tracking-wider">
           Not Connected
         </div>
       </div>
@@ -88,75 +92,75 @@
   </header>
 
   <!-- Banner warning if not MiniPay -->
-  <div id="minipay-banner" class="hidden bg-indigo-950 border-b border-indigo-800 text-indigo-200 text-xs text-center py-2 px-4 z-40 relative">
+  <div id="minipay-banner" class="hidden bg-zinc-900 border-b border-white/10 text-zinc-300 text-xs text-center py-2.5 px-4 z-40 relative font-mono uppercase tracking-wide">
     <span>💡 MiniPay is recommended for automated micro-transactions. You are running in desktop/external browser.</span>
   </div>
 
   <!-- Main View Router Container -->
-  <main class="flex-grow flex flex-col items-center justify-center px-4 py-6 z-10 relative">
+  <main class="flex-grow flex flex-col items-center justify-center px-4 py-8 z-10 relative">
     
     <!-- Toast message overlay -->
-    <div id="toast-overlay" class="fixed top-20 right-4 left-4 md:left-auto md:w-96 p-4 rounded-xl bg-slate-900 border border-white/10 text-slate-200 text-sm shadow-2xl transition-all duration-300 transform translate-y-[-100px] opacity-0 z-50 pointer-events-none flex items-center justify-between">
-      <span id="toast-text">Toast Message</span>
-      <button class="text-slate-400 hover:text-white" onclick="hideToast()">✕</button>
+    <div id="toast-overlay" class="fixed top-24 right-4 left-4 md:left-auto md:w-96 p-4 rounded-none bg-zinc-900 border-2 border-white text-white text-sm shadow-2xl transition-all duration-300 transform translate-y-[-100px] opacity-0 z-50 pointer-events-none flex items-center justify-between">
+      <span id="toast-text" class="font-mono uppercase tracking-wide text-xs">Toast Message</span>
+      <button class="text-zinc-400 hover:text-white font-bold" onclick="hideToast()">✕</button>
     </div>
 
     <!-- Spinner Loading Overlay -->
-    <div id="loading-spinner" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-[100] flex flex-col items-center justify-center gap-3">
-      <div class="w-12 h-12 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin"></div>
-      <span id="loading-text" class="text-sm font-mono text-indigo-300">Syncing with Celo network...</span>
+    <div id="loading-spinner" class="hidden fixed inset-0 bg-black/95 backdrop-blur-sm z-[100] flex flex-col items-center justify-center gap-4">
+      <div class="w-12 h-12 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+      <span id="loading-text" class="text-xs font-mono text-zinc-300 uppercase tracking-widest">Syncing with Celo network...</span>
     </div>
 
     <!-- VIEW 1: HERO / LANDING -->
-    <section id="view-hero" class="max-w-xl text-center flex flex-col items-center gap-6 py-12">
-      <div class="space-y-3">
-        <div class="inline-flex items-center gap-2 bg-purple-500/10 text-purple-400 text-xs px-3 py-1 rounded-full font-mono border border-purple-500/20">
-          🔥 WEB3 BLOCK BATTLE CHAMPIONSHIP
-        </div>
-        <h1 class="text-5xl md:text-6xl font-bold font-title tracking-tight text-white leading-tight">
-          GRID<span class="text-purple-400">LOCK</span>
-        </h1>
-        <p class="text-lg md:text-xl text-slate-300 font-medium">
-          Stack smart. Clear lines. Outplay everyone.
-        </p>
-        <p class="text-slate-400 text-sm max-w-md mx-auto">
-          The competitive block battle game where your best play earns real stablecoins on the Celo network.
-        </p>
+    <section id="view-hero" class="max-w-4xl text-center flex flex-col items-center gap-8 py-16 px-4">
+      <div class="space-y-4">
+         <div class="inline-flex items-center gap-2 bg-white/5 text-white text-[10px] px-3 py-1 font-mono uppercase tracking-[0.2em] border border-white/10">
+           🔥 Web3 Block Battle Arena
+         </div>
+         <h1 class="text-7xl md:text-[140px] leading-[0.85] font-black tracking-tighter uppercase mb-6 text-white select-none font-title">
+           Grid<br/><span class="text-transparent" style="-webkit-text-stroke: 2px white;">Lock</span>
+         </h1>
+         <p class="text-lg md:text-xl text-zinc-300 font-medium font-title tracking-wide max-w-xl mx-auto">
+           Stack smart. Clear lines. Outplay everyone.
+         </p>
+         <p class="text-zinc-500 text-xs max-w-md mx-auto tracking-wider font-mono">
+           The competitive block battle game where your best play earns real stablecoins on Celo.
+         </p>
       </div>
 
-      <button id="btn-connect" onclick="connectWallet()" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 hover:from-indigo-600 hover:to-pink-600 text-white font-title font-bold rounded-xl shadow-lg shadow-purple-500/20 transform hover:-translate-y-0.5 active:translate-y-0 transition-all text-lg min-h-[52px] min-w-[200px]">
+      <button id="btn-connect" onclick="connectWallet()" class="w-full sm:w-auto px-10 py-5 bg-white hover:bg-zinc-200 text-black font-title font-bold uppercase tracking-wider transition-all text-lg border-2 border-white select-none shadow-[0_8px_0_rgba(255,255,255,0.15)] hover:shadow-[0_4px_0_rgba(255,255,255,0.15)] active:translate-y-1 hover:translate-y-0.5">
         Connect & Play
       </button>
 
-      <div class="text-xs text-slate-500 font-mono tracking-widest mt-4">
-        SUPPORTED ASSETS · CELO · USDM · USDT · USDC
+      <div class="text-[10px] text-zinc-500 font-mono tracking-[0.3em] mt-8 uppercase">
+        SUPPORTED ASSETS · USDM · USDT · USDC
       </div>
     </section>
 
     <!-- VIEW 2: LOBBY -->
-    <section id="view-lobby" class="hidden w-full max-w-4xl space-y-6">
+    <section id="view-lobby" class="hidden w-full max-w-5xl space-y-8 animate-fade-in">
       
       <!-- Balance Display Panel -->
-      <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 bg-slate-900/50 border border-white/5 rounded-2xl p-4 backdrop-blur-md">
-        <div class="sm:col-span-1 flex flex-col justify-center">
-          <span class="text-xs text-slate-400 font-mono">TOKEN PREFERENCE</span>
-          <div class="flex gap-1 mt-2">
-            <button onclick="setToken('USDm')" id="tkn-USDm" class="px-2.5 py-1 text-xs font-bold rounded bg-purple-600 text-white font-mono border border-purple-500/30">USDm</button>
-            <button onclick="setToken('USDT')" id="tkn-USDT" class="px-2.5 py-1 text-xs font-bold rounded bg-slate-800 text-slate-400 font-mono border border-white/5">USDT</button>
-            <button onclick="setToken('USDC')" id="tkn-USDC" class="px-2.5 py-1 text-xs font-bold rounded bg-slate-800 text-slate-400 font-mono border border-white/5">USDC</button>
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 bg-zinc-950 border-2 border-white p-6 shadow-[4px_4px_0_rgba(255,255,255,0.1)]">
+        <div class="flex flex-col justify-center gap-2 border-b-2 md:border-b-0 md:border-r-2 border-white/10 pb-4 md:pb-0 md:pr-4">
+          <span class="text-[10px] text-zinc-400 font-mono tracking-widest uppercase font-semibold">TOKEN PREFERENCE</span>
+          <div class="flex gap-1">
+            <button onclick="setToken('USDm')" id="tkn-USDm" class="flex-1 py-1 text-[10px] font-bold bg-white text-black font-mono border-2 border-white cursor-pointer select-none tracking-wider uppercase">USDm</button>
+            <button onclick="setToken('USDT')" id="tkn-USDT" class="flex-1 py-1 text-[10px] font-bold bg-transparent text-zinc-400 font-mono border-2 border-zinc-700 hover:border-zinc-500 cursor-pointer select-none tracking-wider uppercase">USDT</button>
+            <button onclick="setToken('USDC')" id="tkn-USDC" class="flex-1 py-1 text-[10px] font-bold bg-transparent text-zinc-400 font-mono border-2 border-zinc-700 hover:border-zinc-500 cursor-pointer select-none tracking-wider uppercase">USDC</button>
           </div>
         </div>
-        <div class="p-3 bg-slate-950/40 rounded-xl border border-white/5 flex flex-col">
-          <span class="text-[10px] text-slate-400 font-mono">USDm BALANCE</span>
-          <span id="bal-USDm" class="text-lg font-bold font-mono text-white mt-1">0.00</span>
+        <div class="p-3 bg-zinc-900 border border-white/10 flex flex-col justify-between">
+          <span class="text-[9px] text-zinc-400 font-mono tracking-widest uppercase">USDm Balance</span>
+          <span id="bal-USDm" class="text-2xl font-black font-mono text-white tracking-tight mt-1">0.00</span>
         </div>
-        <div class="p-3 bg-slate-950/40 rounded-xl border border-white/5 flex flex-col">
-          <span class="text-[10px] text-slate-400 font-mono">USDT BALANCE</span>
-          <span id="bal-USDT" class="text-lg font-bold font-mono text-white mt-1">0.00</span>
+        <div class="p-3 bg-zinc-900 border border-white/10 flex flex-col justify-between">
+          <span class="text-[9px] text-zinc-400 font-mono tracking-widest uppercase">USDT Balance</span>
+          <span id="bal-USDT" class="text-2xl font-black font-mono text-white tracking-tight mt-1">0.00</span>
         </div>
-        <div class="p-3 bg-slate-950/40 rounded-xl border border-white/5 flex flex-col">
-          <span class="text-[10px] text-slate-400 font-mono">USDC BALANCE</span>
-          <span id="bal-USDC" class="text-lg font-bold font-mono text-white mt-1">0.00</span>
+        <div class="p-3 bg-zinc-900 border border-white/10 flex flex-col justify-between">
+          <span class="text-[9px] text-zinc-400 font-mono tracking-widest uppercase">USDC Balance</span>
+          <span id="bal-USDC" class="text-2xl font-black font-mono text-white tracking-tight mt-1">0.00</span>
         </div>
       </div>
 
@@ -164,66 +168,66 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         
         <!-- Mode 1: Bot Battle -->
-        <div class="bg-slate-900/40 border border-white/5 rounded-2xl p-5 flex flex-col justify-between hover:border-purple-500/20 transition-all">
-          <div class="space-y-2">
-            <div class="flex justify-between items-start">
-              <span class="px-2.5 py-0.5 text-[10px] font-mono rounded bg-blue-500/10 text-blue-400 border border-blue-500/20 font-bold">SOLO OR RANKED</span>
-              <span class="text-xs font-mono text-slate-400">Warmup</span>
+        <div class="bg-zinc-950 border-2 border-white p-6 flex flex-col justify-between shadow-[4px_4px_0_rgba(255,255,255,0.08)] hover:shadow-[6px_6px_0_rgba(255,255,255,0.12)] transition-all">
+          <div class="space-y-3">
+            <div class="flex justify-between items-center border-b border-white/10 pb-2">
+              <span class="text-[9px] font-mono font-black text-white tracking-widest uppercase">SOLO / RANKED</span>
+              <span class="text-[9px] font-mono text-zinc-500 tracking-wider uppercase">Warmup</span>
             </div>
-            <h3 class="text-xl font-bold font-title text-white">Bot Battle</h3>
-            <p class="text-xs text-slate-400">Beat the AI. Practice your geometric stacking. Play free or enter ranked matches.</p>
+            <h3 class="text-2xl font-black tracking-tight uppercase font-title text-white">Bot Battle</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">Beat the adaptive AI. Practice your geometric stacking. Play for free or enter ranked escrow matches.</p>
           </div>
-          <div class="mt-6 space-y-2">
-            <div class="flex items-center justify-between text-xs font-mono text-slate-400 px-1">
-              <span>Win Rate AI level:</span>
-              <span id="bot-difficulty-lvl" class="text-purple-400 font-bold">Medium</span>
+          <div class="mt-8 space-y-3">
+            <div class="flex items-center justify-between text-[10px] font-mono text-zinc-400 uppercase tracking-wide px-1">
+              <span>Win-Rate AI:</span>
+              <span id="bot-difficulty-lvl" class="text-white font-bold tracking-wider">Medium</span>
             </div>
-            <button onclick="startSoloBot(false)" class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-mono rounded-lg transition-all min-h-[44px]">
+            <button onclick="startSoloBot(false)" class="w-full py-3 bg-transparent hover:bg-zinc-900 text-white border-2 border-white text-xs font-mono font-bold uppercase tracking-widest transition-all cursor-pointer select-none min-h-[44px]">
               Play Free Warmup
             </button>
-            <button onclick="startSoloBot(true)" class="w-full py-2.5 bg-purple-600 hover:bg-purple-500 text-white text-xs font-mono rounded-lg font-bold shadow-lg shadow-purple-500/15 transition-all min-h-[44px]">
+            <button onclick="startSoloBot(true)" class="w-full py-3 bg-white hover:bg-zinc-200 text-black text-xs font-mono font-black uppercase tracking-widest transition-all cursor-pointer select-none min-h-[44px]">
               Enter Ranked (0.10)
             </button>
           </div>
         </div>
 
         <!-- Mode 2: Blitz Mode -->
-        <div class="bg-slate-900/40 border border-white/5 rounded-2xl p-5 flex flex-col justify-between hover:border-pink-500/20 transition-all">
-          <div class="space-y-2">
-            <div class="flex justify-between items-start">
-              <span class="px-2.5 py-0.5 text-[10px] font-mono rounded bg-pink-500/10 text-pink-400 border border-pink-500/20 font-bold">TIMED RUN</span>
-              <span class="text-xs font-mono text-slate-400">60s Race</span>
+        <div class="bg-zinc-950 border-2 border-white p-6 flex flex-col justify-between shadow-[4px_4px_0_rgba(255,255,255,0.08)] hover:shadow-[6px_6px_0_rgba(255,255,255,0.12)] transition-all">
+          <div class="space-y-3">
+            <div class="flex justify-between items-center border-b border-white/10 pb-2">
+              <span class="text-[9px] font-mono font-black text-white tracking-widest uppercase">TIMED RUN</span>
+              <span class="text-[9px] font-mono text-zinc-500 tracking-wider uppercase">60s Race</span>
             </div>
-            <h3 class="text-xl font-bold font-title text-white">Blitz Mode</h3>
-            <p class="text-xs text-slate-400">60-second score race. High rewards! Top 3 scores of the hour split 70% of pool.</p>
+            <h3 class="text-2xl font-black tracking-tight uppercase font-title text-white">Blitz Mode</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">60-second high-intensity score race. Top 3 scores of the hour split 70% of the active smart contract pool.</p>
           </div>
-          <div class="mt-6 space-y-2">
-            <div class="flex items-center justify-between text-xs font-mono text-slate-400 px-1">
+          <div class="mt-8 space-y-3">
+            <div class="flex items-center justify-between text-[10px] font-mono text-zinc-400 uppercase tracking-wide px-1">
               <span>Hourly Pool:</span>
-              <span id="blitz-pool-size" class="text-pink-400 font-bold">0.40 Tokens</span>
+              <span id="blitz-pool-size" class="text-white font-bold tracking-wider">0.40 Tokens</span>
             </div>
-            <button onclick="enterBlitzGame()" class="w-full py-2.5 bg-pink-600 hover:bg-pink-500 text-white text-xs font-mono rounded-lg font-bold shadow-lg shadow-pink-500/15 transition-all min-h-[44px]">
+            <button onclick="enterBlitzGame()" class="w-full py-3 bg-white hover:bg-zinc-200 text-black text-xs font-mono font-black uppercase tracking-widest transition-all cursor-pointer select-none min-h-[44px]">
               Enter & Play (0.10)
             </button>
           </div>
         </div>
 
         <!-- Mode 3: 1v1 Battle -->
-        <div class="bg-slate-900/40 border border-white/5 rounded-2xl p-5 flex flex-col justify-between hover:border-indigo-500/20 transition-all">
-          <div class="space-y-2">
-            <div class="flex justify-between items-start">
-              <span class="px-2.5 py-0.5 text-[10px] font-mono rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 font-bold">MULTIPLAYER</span>
-              <span class="text-xs font-mono text-slate-400">Garbage War</span>
+        <div class="bg-zinc-950 border-2 border-white p-6 flex flex-col justify-between shadow-[4px_4px_0_rgba(255,255,255,0.08)] hover:shadow-[6px_6px_0_rgba(255,255,255,0.12)] transition-all">
+          <div class="space-y-3">
+            <div class="flex justify-between items-center border-b border-white/10 pb-2">
+              <span class="text-[9px] font-mono font-black text-white tracking-widest uppercase">MULTIPLAYER</span>
+              <span class="text-[9px] font-mono text-zinc-500 tracking-wider uppercase">Garbage War</span>
             </div>
-            <h3 class="text-xl font-bold font-title text-white">1v1 Duel</h3>
-            <p class="text-xs text-slate-400">Real-time block battle. Clear 2+ rows to send garbage grey blocks to opponent.</p>
+            <h3 class="text-2xl font-black tracking-tight uppercase font-title text-white">1v1 Duel</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">Real-time competitive block battle. Clear 2+ lines to send grey garbage rows to lock up your opponent.</p>
           </div>
-          <div class="mt-6 space-y-2">
+          <div class="mt-8 space-y-3">
             <div class="grid grid-cols-2 gap-2">
-              <button onclick="create1v1Room()" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-mono rounded-lg font-bold shadow-lg shadow-indigo-500/15 transition-all min-h-[44px]">
-                Create Room
+              <button onclick="create1v1Room()" class="w-full py-3 bg-white hover:bg-zinc-200 text-black text-xs font-mono font-black uppercase tracking-widest transition-all cursor-pointer select-none min-h-[44px]">
+                Create
               </button>
-              <button onclick="openJoinRoomModal()" class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-mono rounded-lg transition-all min-h-[44px]">
+              <button onclick="openJoinRoomModal()" class="w-full py-3 bg-transparent hover:bg-zinc-900 text-white border-2 border-white text-xs font-mono font-bold uppercase tracking-widest transition-all cursor-pointer select-none min-h-[44px]">
                 Join Room
               </button>
             </div>
@@ -233,28 +237,28 @@
       </div>
 
       <!-- Active Rooms & Daily Leaderboard split -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
         
         <!-- Active 1v1 Rooms panel -->
-        <div class="bg-slate-900/20 border border-white/5 rounded-2xl p-4">
-          <h3 class="text-sm font-bold font-title text-slate-300 uppercase tracking-wider mb-3">Active 1v1 Rooms</h3>
-          <div id="rooms-list" class="space-y-2 max-h-48 overflow-y-auto">
+        <div class="bg-zinc-950 border-2 border-white p-5 shadow-[4px_4px_0_rgba(255,255,255,0.05)]">
+          <h3 class="text-xs font-black font-title text-white uppercase tracking-widest border-b border-white/15 pb-2 mb-4">Active 1v1 Duel Rooms</h3>
+          <div id="rooms-list" class="space-y-3 max-h-52 overflow-y-auto pr-1">
             <!-- Simulated active rooms -->
-            <div class="flex items-center justify-between p-3 bg-slate-950/60 rounded-xl border border-white/5">
+            <div class="flex items-center justify-between p-3.5 bg-zinc-900 border border-white/10">
               <div class="flex flex-col">
-                <span class="text-xs font-mono font-bold text-slate-300">Room #A4F9E2</span>
-                <span class="text-[10px] text-slate-500">Host: 0x9b97...1e4c · Stake: 0.10 USDm</span>
+                <span class="text-xs font-mono font-bold text-white uppercase tracking-wide">Room #A4F9E2</span>
+                <span class="text-[9px] font-mono text-zinc-500 uppercase tracking-wider mt-0.5">Host: 0x9b97...1e4c · Stake: 0.10 USDm</span>
               </div>
-              <button onclick="join1v1Room('A4F9E2')" class="px-3 py-1.5 bg-indigo-600/20 hover:bg-indigo-600 text-indigo-400 hover:text-white text-xs font-mono rounded-lg transition-all border border-indigo-500/20">
+              <button onclick="join1v1Room('A4F9E2')" class="px-4 py-2 bg-transparent hover:bg-white hover:text-black text-white text-[10px] font-mono font-bold uppercase tracking-wider border border-white cursor-pointer select-none transition-all">
                 Join
               </button>
             </div>
-            <div class="flex items-center justify-between p-3 bg-slate-950/60 rounded-xl border border-white/5">
+            <div class="flex items-center justify-between p-3.5 bg-zinc-900 border border-white/10">
               <div class="flex flex-col">
-                <span class="text-xs font-mono font-bold text-slate-300">Room #F2D18B</span>
-                <span class="text-[10px] text-slate-500">Host: 0x3d41...77ab · Stake: 0.10 USDT</span>
+                <span class="text-xs font-mono font-bold text-white uppercase tracking-wide">Room #F2D18B</span>
+                <span class="text-[9px] font-mono text-zinc-500 uppercase tracking-wider mt-0.5">Host: 0x3d41...77ab · Stake: 0.10 USDT</span>
               </div>
-              <button onclick="join1v1Room('F2D18B')" class="px-3 py-1.5 bg-indigo-600/20 hover:bg-indigo-600 text-indigo-400 hover:text-white text-xs font-mono rounded-lg transition-all border border-indigo-500/20">
+              <button onclick="join1v1Room('F2D18B')" class="px-4 py-2 bg-transparent hover:bg-white hover:text-black text-white text-[10px] font-mono font-bold uppercase tracking-wider border border-white cursor-pointer select-none transition-all">
                 Join
               </button>
             </div>
@@ -262,30 +266,30 @@
         </div>
 
         <!-- Daily Leaderboard Panel -->
-        <div class="bg-slate-900/20 border border-white/5 rounded-2xl p-4">
-          <h3 class="text-sm font-bold font-title text-slate-300 uppercase tracking-wider mb-3">Today's Bot Leaderboard</h3>
-          <div class="space-y-1.5">
-            <div class="flex justify-between items-center text-xs font-mono text-slate-400 border-b border-white/5 pb-1">
-              <span>Player</span>
+        <div class="bg-zinc-950 border-2 border-white p-5 shadow-[4px_4px_0_rgba(255,255,255,0.05)]">
+          <h3 class="text-xs font-black font-title text-white uppercase tracking-widest border-b border-white/15 pb-2 mb-4">Daily Bot Leaderboard</h3>
+          <div class="space-y-2">
+            <div class="flex justify-between items-center text-[10px] font-mono text-zinc-500 uppercase tracking-wider border-b border-white/5 pb-1">
+              <span>Player Address</span>
               <span>Score</span>
             </div>
-            <div id="leaderboard-list" class="space-y-1 text-xs font-mono">
+            <div id="leaderboard-list" class="space-y-2 text-xs font-mono">
               <!-- Default Simulated Leaderboard -->
-              <div class="flex justify-between text-yellow-400">
-                <span>1. 0xef23...8d4a (You)</span>
-                <span>4,800 pts</span>
+              <div class="flex justify-between items-center text-white border-b border-white/5 pb-1.5">
+                <span class="font-bold">1. 0xef23...8d4a (You)</span>
+                <span class="font-bold tracking-wider">4,800 PTS</span>
               </div>
-              <div class="flex justify-between text-slate-300">
+              <div class="flex justify-between items-center text-zinc-300 border-b border-white/5 pb-1.5">
                 <span>2. 0x47e1...a8f2</span>
-                <span>4,100 pts</span>
+                <span class="tracking-wider">4,100 PTS</span>
               </div>
-              <div class="flex justify-between text-slate-400">
+              <div class="flex justify-between items-center text-zinc-400 border-b border-white/5 pb-1.5">
                 <span>3. 0xcd19...ff87</span>
-                <span>3,250 pts</span>
+                <span class="tracking-wider">3,250 PTS</span>
               </div>
-              <div class="flex justify-between text-slate-500">
+              <div class="flex justify-between items-center text-zinc-500">
                 <span>4. 0x8ab9...3b21</span>
-                <span>2,100 pts</span>
+                <span class="tracking-wider">2,100 PTS</span>
               </div>
             </div>
           </div>
@@ -296,36 +300,36 @@
     </section>
 
     <!-- VIEW 3: GAME / CANVAS -->
-    <section id="view-game" class="hidden w-full max-w-5xl flex flex-col items-center gap-4">
+    <section id="view-game" class="hidden w-full max-w-5xl flex flex-col items-center gap-6 animate-fade-in">
       
       <!-- Gameplay Stats Topbar -->
-      <div class="w-full bg-slate-900/60 backdrop-blur-md border border-white/5 rounded-xl p-3 flex flex-wrap items-center justify-between gap-4">
-        <div class="flex items-center gap-4">
+      <div class="w-full bg-zinc-950 border-2 border-white p-4 flex flex-wrap items-center justify-between gap-4 shadow-[4px_4px_0_rgba(255,255,255,0.08)]">
+        <div class="flex items-center gap-6">
           <div class="flex flex-col">
-            <span class="text-[9px] text-slate-400 font-mono">MODE</span>
-            <span id="game-mode-lbl" class="text-xs font-bold font-mono text-purple-400">Bot Battle (Free)</span>
+            <span class="text-[8px] text-zinc-500 font-mono uppercase tracking-widest font-black">MODE</span>
+            <span id="game-mode-lbl" class="text-xs font-black font-mono text-white tracking-wider uppercase">Bot Battle (Free)</span>
           </div>
           <div class="flex flex-col">
-            <span class="text-[9px] text-slate-400 font-mono">STAKE</span>
-            <span id="game-stake-lbl" class="text-xs font-bold font-mono text-white">None</span>
+            <span class="text-[8px] text-zinc-500 font-mono uppercase tracking-widest font-black">STAKE</span>
+            <span id="game-stake-lbl" class="text-xs font-black font-mono text-white tracking-wider uppercase">None</span>
           </div>
           <div class="flex flex-col">
-            <span class="text-[9px] text-slate-400 font-mono">SCORE</span>
-            <span id="game-score" class="text-xs font-bold font-mono text-white">0</span>
+            <span class="text-[8px] text-zinc-500 font-mono uppercase tracking-widest font-black">SCORE</span>
+            <span id="game-score" class="text-xs font-black font-mono text-white tracking-wider uppercase">0</span>
           </div>
           <div class="flex flex-col">
-            <span class="text-[9px] text-slate-400 font-mono">LEVEL</span>
-            <span id="game-level" class="text-xs font-bold font-mono text-indigo-400">1</span>
+            <span class="text-[8px] text-zinc-500 font-mono uppercase tracking-widest font-black">LEVEL</span>
+            <span id="game-level" class="text-xs font-black font-mono text-white tracking-wider uppercase">1</span>
           </div>
         </div>
 
         <div class="flex items-center gap-4">
           <!-- Timed blitz countdown -->
-          <div id="blitz-timer-container" class="hidden items-center gap-1.5 bg-red-500/10 text-red-400 border border-red-500/20 px-3 py-1 rounded-lg">
-            <span class="text-[10px] font-mono">BLITZ TIME:</span>
-            <span id="blitz-timer" class="text-xs font-bold font-mono">60s</span>
+          <div id="blitz-timer-container" class="hidden items-center gap-1.5 bg-white/5 text-white border-2 border-white/20 px-3 py-1 font-mono uppercase tracking-wider">
+            <span class="text-[9px] font-black">BLITZ TIME:</span>
+            <span id="blitz-timer" class="text-xs font-black">60s</span>
           </div>
-          <button onclick="quitGame()" class="px-3 py-1 bg-red-600/10 hover:bg-red-600 text-red-400 hover:text-white text-xs font-mono rounded-lg transition-all border border-red-500/20 min-h-[36px]">
+          <button onclick="quitGame()" class="px-4 py-1.5 bg-transparent hover:bg-zinc-900 text-white border border-white text-xs font-mono font-bold uppercase tracking-wider transition-all cursor-pointer select-none min-h-[36px]">
             Quit
           </button>
         </div>
@@ -335,44 +339,44 @@
       <div id="game-arena-grid" class="w-full grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
         
         <!-- Player board container (Left side) -->
-        <div class="md:col-span-8 flex flex-col items-center justify-center relative bg-slate-950/80 border border-white/10 rounded-2xl p-4">
+        <div class="md:col-span-8 flex flex-col items-center justify-center relative bg-zinc-950 border-2 border-white p-6 shadow-[4px_4px_0_rgba(255,255,255,0.05)]">
           
           <!-- Next queue & Hold float headers for smaller views, or standard side panels -->
-          <div class="w-full flex justify-between mb-2">
+          <div class="w-full flex justify-between mb-4">
             <!-- Hold piece slot -->
-            <div class="flex flex-col items-center bg-slate-900/60 p-2 rounded-lg border border-white/5">
-              <span class="text-[8px] text-slate-400 font-mono mb-1">HOLD (H/Swipe-Up)</span>
-              <canvas id="hold-canvas" width="60" height="60" class="bg-black/40 rounded border border-white/5"></canvas>
+            <div class="flex flex-col items-center bg-zinc-900 p-2.5 border border-white/10">
+              <span class="text-[8px] text-zinc-400 font-mono mb-1.5 uppercase tracking-wider">HOLD (H)</span>
+              <canvas id="hold-canvas" width="60" height="60" class="bg-black/80 border border-white/10"></canvas>
             </div>
             <!-- Dynamic pending garbage feedback bar -->
-            <div id="garbage-meter" class="flex-grow mx-4 relative flex items-center">
-              <div class="w-full h-2.5 bg-slate-900 rounded-full border border-white/5 overflow-hidden flex items-center relative">
-                <div id="garbage-inner-bar" class="w-0 h-full bg-red-600 transition-all duration-150"></div>
+            <div id="garbage-meter" class="flex-grow mx-6 relative flex items-center">
+              <div class="w-full h-3 bg-zinc-900 border border-white/10 overflow-hidden flex items-center relative">
+                <div id="garbage-inner-bar" class="w-0 h-full bg-white transition-all duration-150"></div>
               </div>
-              <span class="absolute top-3.5 right-0 text-[8px] text-red-400 font-mono">INCOMING GARBAGE</span>
+              <span class="absolute top-4.5 right-0 text-[8px] text-zinc-400 font-mono uppercase tracking-widest font-black">INCOMING GARBAGE</span>
             </div>
             <!-- Next pieces display -->
-            <div class="flex flex-col items-center bg-slate-900/60 p-2 rounded-lg border border-white/5">
-              <span class="text-[8px] text-slate-400 font-mono mb-1">NEXT</span>
-              <canvas id="next-canvas" width="60" height="120" class="bg-black/40 rounded border border-white/5"></canvas>
+            <div class="flex flex-col items-center bg-zinc-900 p-2.5 border border-white/10">
+              <span class="text-[8px] text-zinc-400 font-mono mb-1.5 uppercase tracking-wider">NEXT</span>
+              <canvas id="next-canvas" width="60" height="120" class="bg-black/80 border border-white/10"></canvas>
             </div>
           </div>
 
           <!-- Main Canvas element -->
-          <div class="relative w-full aspect-[10/20] max-w-[340px] border-2 border-indigo-900/50 rounded-xl bg-indigo-950/20 overflow-hidden shadow-xl shadow-black/60">
+          <div class="relative w-full aspect-[10/20] max-w-[340px] border-2 border-white bg-zinc-900 overflow-hidden shadow-2xl">
             <canvas id="player-canvas" class="w-full h-full block"></canvas>
             
             <!-- Touch interaction virtual screen overlay for Mobile swipe detection -->
             <div id="canvas-touch-zone" class="absolute inset-0 z-20 cursor-crosshair"></div>
 
             <!-- Countdown 3, 2, 1 overlay -->
-            <div id="countdown-overlay" class="hidden absolute inset-0 bg-black/70 backdrop-blur-xs flex items-center justify-center z-30">
-              <span id="countdown-num" class="text-7xl font-bold font-title text-indigo-400 animate-bounce">3</span>
+            <div id="countdown-overlay" class="hidden absolute inset-0 bg-black/95 flex items-center justify-center z-30">
+              <span id="countdown-num" class="text-8xl font-black font-title text-white tracking-tighter">3</span>
             </div>
           </div>
 
           <!-- Mobile Touch Control Hints bottom -->
-          <div class="mt-3 flex gap-2 justify-center text-[10px] font-mono text-slate-500 text-center flex-wrap">
+          <div class="mt-4 flex gap-2 justify-center text-[9px] font-mono text-zinc-500 uppercase tracking-widest text-center flex-wrap">
             <span>Swipe Left/Right: Move</span>
             <span>·</span>
             <span>Swipe Down: Hard Drop</span>
@@ -385,17 +389,17 @@
         </div>
 
         <!-- Bot/Opponent board container (Right side - hidden unless 1v1 or Bot mode) -->
-        <div id="opponent-panel" class="md:col-span-4 flex flex-col items-center justify-center bg-slate-950/60 border border-white/5 rounded-2xl p-4">
-          <div class="w-full flex justify-between items-center mb-2">
-            <span class="text-xs font-bold font-title text-purple-400 uppercase tracking-wider" id="opponent-name-lbl">OPPONENT (BOT)</span>
-            <span id="opponent-status" class="text-[9px] font-mono bg-purple-500/10 text-purple-400 px-2 py-0.5 rounded border border-purple-500/20 animate-pulse">PLAYING</span>
+        <div id="opponent-panel" class="md:col-span-4 flex flex-col items-center justify-center bg-zinc-950 border-2 border-white p-6 shadow-[4px_4px_0_rgba(255,255,255,0.05)]">
+          <div class="w-full flex justify-between items-center mb-4 border-b border-white/15 pb-2">
+            <span class="text-xs font-black font-title text-white uppercase tracking-wider" id="opponent-name-lbl">OPPONENT (BOT)</span>
+            <span id="opponent-status" class="text-[8px] font-mono bg-white/10 text-white px-2.5 py-0.5 border border-white/15 uppercase tracking-widest font-bold">PLAYING</span>
           </div>
-          <div class="relative w-full aspect-[10/20] max-w-[200px] border border-white/10 rounded-xl bg-slate-950/60 overflow-hidden">
+          <div class="relative w-full aspect-[10/20] max-w-[200px] border-2 border-white/50 bg-zinc-900 overflow-hidden">
             <canvas id="opponent-canvas" class="w-full h-full block"></canvas>
           </div>
-          <div class="mt-3 text-center">
-            <div class="text-[10px] font-mono text-slate-400">Score: <span id="opponent-score-lbl" class="text-white">0</span></div>
-            <div class="text-[9px] font-mono text-slate-500 mt-1" id="opponent-ai-desc">Weighted Heuristic Column AI</div>
+          <div class="mt-4 text-center space-y-1">
+            <div class="text-[10px] font-mono text-zinc-400 uppercase tracking-wider">Score: <span id="opponent-score-lbl" class="text-white font-bold">0</span></div>
+            <div class="text-[9px] font-mono text-zinc-500 uppercase tracking-widest mt-1.5" id="opponent-ai-desc">Weighted Column AI</div>
           </div>
         </div>
 
@@ -404,152 +408,154 @@
     </section>
 
     <!-- VIEW 4: LEADERBOARD -->
-    <section id="view-leaderboard" class="hidden w-full max-w-2xl space-y-6">
-      <div class="text-center space-y-2">
-        <h2 class="text-3xl font-bold font-title text-white">LEADERBOARD</h2>
-        <p class="text-xs text-slate-400">Historic on-chain payouts and scores recorded on Celo Mainnet</p>
+    <section id="view-leaderboard" class="hidden w-full max-w-2xl space-y-8 animate-fade-in">
+      <div class="text-center space-y-3">
+        <h2 class="text-4xl font-black font-title text-white uppercase tracking-tight">LEADERBOARD</h2>
+        <p class="text-xs text-zinc-500 font-mono uppercase tracking-widest">Historic on-chain payouts and scores recorded on Celo Mainnet</p>
       </div>
       
-      <div class="bg-slate-900/40 border border-white/5 rounded-2xl p-6 space-y-4">
-        <div class="flex border-b border-white/5 pb-2">
-          <button class="flex-1 text-center font-mono text-xs font-bold text-indigo-400 border-b border-indigo-400 pb-2">Blitz Hourly</button>
-          <button class="flex-1 text-center font-mono text-xs font-bold text-slate-500 hover:text-slate-300 pb-2">Bot Battle Daily</button>
+      <div class="bg-zinc-950 border-2 border-white p-6 space-y-6 shadow-[4px_4px_0_rgba(255,255,255,0.08)]">
+        <div class="flex border-b-2 border-white/10 pb-2">
+          <button class="flex-1 text-center font-mono text-xs font-black text-white border-b-2 border-white pb-3 tracking-widest uppercase cursor-pointer select-none">Blitz Hourly</button>
+          <button class="flex-1 text-center font-mono text-xs font-bold text-zinc-500 hover:text-zinc-300 pb-3 tracking-widest uppercase cursor-pointer select-none">Bot Battle Daily</button>
         </div>
 
-        <div class="space-y-2 max-h-80 overflow-y-auto font-mono text-xs text-slate-300" id="hist-records">
+        <div class="space-y-3 max-h-80 overflow-y-auto font-mono text-xs text-zinc-300 pr-1" id="hist-records">
           <!-- Dynamic high scores / payouts -->
-          <div class="flex items-center justify-between p-3 bg-slate-950/60 rounded-xl border border-white/5">
-            <span>Hour #49281 (Recent Resolved)</span>
+          <div class="flex items-center justify-between p-4 bg-zinc-900 border border-white/10">
+            <span class="uppercase tracking-wide font-semibold text-xs">Hour #49281 (Recent Resolved)</span>
             <div class="text-right">
-              <div class="text-green-400 font-bold">+0.28 USDm Payout</div>
-              <div class="text-[10px] text-slate-500">Winner: 0xef23...8d4a</div>
+              <div class="text-white font-black tracking-wide">+0.28 USDm Payout</div>
+              <div class="text-[9px] text-zinc-500 uppercase tracking-widest mt-0.5">Winner: 0xef23...8d4a</div>
             </div>
           </div>
-          <div class="flex items-center justify-between p-3 bg-slate-950/60 rounded-xl border border-white/5">
-            <span>Hour #49280</span>
+          <div class="flex items-center justify-between p-4 bg-zinc-900 border border-white/10">
+            <span class="uppercase tracking-wide font-semibold text-xs">Hour #49280</span>
             <div class="text-right">
-              <div class="text-green-400 font-bold">+0.14 USDm Payout</div>
-              <div class="text-[10px] text-slate-500">Winner: 0x47e1...a8f2</div>
+              <div class="text-white font-black tracking-wide">+0.14 USDm Payout</div>
+              <div class="text-[9px] text-zinc-500 uppercase tracking-widest mt-0.5">Winner: 0x47e1...a8f2</div>
             </div>
           </div>
-          <div class="flex items-center justify-between p-3 bg-slate-950/60 rounded-xl border border-white/5">
-            <span>Hour #49279</span>
+          <div class="flex items-center justify-between p-4 bg-zinc-900 border border-white/10">
+            <span class="uppercase tracking-wide font-semibold text-xs">Hour #49279</span>
             <div class="text-right">
-              <div class="text-green-400 font-bold">+0.07 USDm Payout</div>
-              <div class="text-[10px] text-slate-500">Winner: 0xcd19...ff87</div>
+              <div class="text-white font-black tracking-wide">+0.07 USDm Payout</div>
+              <div class="text-[9px] text-zinc-500 uppercase tracking-widest mt-0.5">Winner: 0xcd19...ff87</div>
             </div>
           </div>
         </div>
       </div>
 
-      <button onclick="showView('lobby')" class="w-full py-3 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-mono rounded-lg transition-all min-h-[44px]">
+      <button onclick="showView('lobby')" class="w-full py-4 bg-transparent hover:bg-zinc-900 text-white border-2 border-white text-xs font-mono font-black uppercase tracking-widest transition-all cursor-pointer select-none min-h-[44px]">
         Back to Lobby
       </button>
     </section>
 
     <!-- VIEW 5: SUPPORT -->
-    <section id="view-support" class="hidden w-full max-w-2xl space-y-6">
-      <div class="text-center space-y-2">
-        <h2 class="text-3xl font-bold font-title text-white">SUPPORT & FAQ</h2>
-        <p class="text-xs text-slate-400">Everything you need to know about the Gridlock system</p>
+    <section id="view-support" class="hidden w-full max-w-2xl space-y-8 animate-fade-in">
+      <div class="text-center space-y-3">
+        <h2 class="text-4xl font-black font-title text-white uppercase tracking-tight">SUPPORT & FAQ</h2>
+        <p class="text-xs text-zinc-500 font-mono uppercase tracking-widest">Everything you need to know about the Gridlock system</p>
       </div>
 
       <div class="space-y-4">
-        <div class="bg-slate-900/40 border border-white/5 rounded-2xl p-5 space-y-2">
-          <h3 class="text-sm font-bold font-title text-purple-400">1. How does Blitz payout work?</h3>
-          <p class="text-xs text-slate-300 leading-relaxed">
+        <div class="bg-zinc-950 border-2 border-white p-6 space-y-2.5 shadow-[4px_4px_0_rgba(255,255,255,0.05)]">
+          <h3 class="text-sm font-black font-title text-white uppercase tracking-wider">1. How does Blitz payout work?</h3>
+          <p class="text-xs text-zinc-400 leading-relaxed">
             Blitz runs in hourly epochs based on block timestamp divided by 3600. Every hourly round aggregates entry stakes in USDm/USDT/USDC. Once the hour finishes, the top 3 highest scoring players of that hour split 70% of the pool proportionally based on their submitted score. The contract maintains a 30% developer rake.
           </p>
         </div>
 
-        <div class="bg-slate-900/40 border border-white/5 rounded-2xl p-5 space-y-2">
-          <h3 class="text-sm font-bold font-title text-purple-400">2. How does 1v1 payout work?</h3>
-          <p class="text-xs text-slate-300 leading-relaxed">
+        <div class="bg-zinc-950 border-2 border-white p-6 space-y-2.5 shadow-[4px_4px_0_rgba(255,255,255,0.05)]">
+          <h3 class="text-sm font-black font-title text-white uppercase tracking-wider">2. How does 1v1 payout work?</h3>
+          <p class="text-xs text-zinc-400 leading-relaxed">
             Players join a match by depositing 0.10 stablecoins. Payout is processed instantly onchain via smart contract once settled. The winner receives 85% of the total 2-player escrow pot, while the remaining 15% is kept as dev rake.
           </p>
         </div>
 
-        <div class="bg-slate-900/40 border border-white/5 rounded-2xl p-5 space-y-2">
-          <h3 class="text-sm font-bold font-title text-purple-400">3. Can I play solo for free?</h3>
-          <p class="text-xs text-slate-300 leading-relaxed">
+        <div class="bg-zinc-950 border-2 border-white p-6 space-y-2.5 shadow-[4px_4px_0_rgba(255,255,255,0.05)]">
+          <h3 class="text-sm font-black font-title text-white uppercase tracking-wider">3. Can I play solo for free?</h3>
+          <p class="text-xs text-zinc-400 leading-relaxed">
             Yes! In Bot Battle mode, you can toggle "Play Free" which doesn't trigger any blockchain transaction or contract interactions. It runs local scoring for warmup practice with no entry fee and zero risk.
           </p>
         </div>
 
-        <div class="bg-slate-900/40 border border-white/5 rounded-2xl p-5 space-y-2">
-          <h3 class="text-sm font-bold font-title text-purple-400">4. Where's the smart contract?</h3>
-          <p class="text-xs text-slate-300 leading-relaxed">
-            The live smart contract is deployed on Celo Mainnet. Check out the transaction receipt or explore the compiled Solidity code inside the workspace file explorer under <code class="font-mono bg-black/40 px-1 py-0.5 rounded text-indigo-300">/GridlockGame.sol</code>.
+        <div class="bg-zinc-950 border-2 border-white p-6 space-y-2.5 shadow-[4px_4px_0_rgba(255,255,255,0.05)]">
+          <h3 class="text-sm font-black font-title text-white uppercase tracking-wider">4. Where's the smart contract?</h3>
+          <p class="text-xs text-zinc-400 leading-relaxed">
+            The live smart contract is deployed on Celo Mainnet. Check out the transaction receipt or explore the compiled Solidity code inside the workspace file explorer under <code class="font-mono bg-zinc-900 border border-white/10 px-1.5 py-0.5 text-white">/GridlockGame.sol</code>.
           </p>
         </div>
       </div>
 
-      <div class="text-center text-xs text-slate-500 font-mono py-2">
+      <div class="text-center text-[10px] text-zinc-500 font-mono tracking-widest py-2 uppercase">
         Contact: support@gridlock.game
       </div>
 
-      <button onclick="showView('lobby')" class="w-full py-3 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-mono rounded-lg transition-all min-h-[44px]">
+      <button onclick="showView('lobby')" class="w-full py-4 bg-transparent hover:bg-zinc-900 text-white border-2 border-white text-xs font-mono font-black uppercase tracking-widest transition-all cursor-pointer select-none min-h-[44px]">
         Back to Lobby
       </button>
     </section>
 
     <!-- VIEW 6: TERMS OF SERVICE -->
-    <section id="view-terms" class="hidden w-full max-w-2xl space-y-6">
-      <div class="text-center space-y-2">
-        <h2 class="text-3xl font-bold font-title text-white">TERMS OF SERVICE</h2>
-        <p class="text-xs text-slate-400 font-mono">Last modified: March 2026</p>
+    <section id="view-terms" class="hidden w-full max-w-2xl space-y-8 animate-fade-in">
+      <div class="text-center space-y-3">
+        <h2 class="text-4xl font-black font-title text-white uppercase tracking-tight">TERMS OF SERVICE</h2>
+        <p class="text-xs text-zinc-500 font-mono uppercase tracking-widest">Last modified: March 2026</p>
       </div>
-      <div class="bg-slate-900/40 border border-white/5 rounded-2xl p-6 text-xs text-slate-300 space-y-4 max-h-96 overflow-y-auto leading-relaxed">
-        <p class="font-bold text-slate-100">1. Agreement to Terms</p>
+      <div class="bg-zinc-950 border-2 border-white p-6 text-xs text-zinc-400 space-y-4 max-h-96 overflow-y-auto leading-relaxed shadow-[4px_4px_0_rgba(255,255,255,0.05)] font-mono">
+        <p class="font-bold text-white uppercase tracking-wide">1. Agreement to Terms</p>
         <p>By accessing or playing Gridlock, you agree to be bound by these Terms of Service. If you do not agree, do not connect your wallet or interact with the smart contracts.</p>
-        <p class="font-bold text-slate-100">2. Skill-Based Gaming</p>
+        <p class="font-bold text-white uppercase tracking-wide">2. Skill-Based Gaming</p>
         <p>Gridlock is a competitive skill-based block stacking game. Performance, line clears, and strategizing determine score outcome. Payouts are entirely governed by transparent on-chain smart contracts on the Celo network.</p>
-        <p class="font-bold text-slate-100">3. Fees and Rakes</p>
+        <p class="font-bold text-white uppercase tracking-wide">3. Fees and Rakes</p>
         <p>All entry fees deposited are non-refundable once committed to the smart contract. The contract hardcodes specific developer rakes (15% for 1v1, 30% for hourly Blitz) which cannot be modified. These are automatically deducted at the time of payout distribution.</p>
-        <p class="font-bold text-slate-100">4. Age Requirements</p>
+        <p class="font-bold text-white uppercase tracking-wide">4. Age Requirements</p>
         <p>You must be at least 18 years of age or the age of majority in your jurisdiction to engage in paid ranked battles or enter on-chain escrow pools.</p>
-        <p class="font-bold text-slate-100">5. Limitation of Liability</p>
+        <p class="font-bold text-white uppercase tracking-wide">5. Limitation of Liability</p>
         <p>The software is provided "AS IS" without warranty of any kind. Web3 interactions, network gas costs, blockchain delays, and wallet signatures are outside of the game engine's control. On-chain records are final.</p>
       </div>
 
-      <button onclick="showView('lobby')" class="w-full py-3 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-mono rounded-lg transition-all min-h-[44px]">
+      <button onclick="showView('lobby')" class="w-full py-4 bg-transparent hover:bg-zinc-900 text-white border-2 border-white text-xs font-mono font-black uppercase tracking-widest transition-all cursor-pointer select-none min-h-[44px]">
         Back to Lobby
       </button>
     </section>
 
     <!-- VIEW 7: PRIVACY POLICY -->
-    <section id="view-privacy" class="hidden w-full max-w-2xl space-y-6">
-      <div class="text-center space-y-2">
-        <h2 class="text-3xl font-bold font-title text-white">PRIVACY POLICY</h2>
-        <p class="text-xs text-slate-400 font-mono">Last modified: March 2026</p>
+    <section id="view-privacy" class="hidden w-full max-w-2xl space-y-8 animate-fade-in">
+      <div class="text-center space-y-3">
+        <h2 class="text-4xl font-black font-title text-white uppercase tracking-tight">PRIVACY POLICY</h2>
+        <p class="text-xs text-zinc-500 font-mono uppercase tracking-widest">Last modified: March 2026</p>
       </div>
-      <div class="bg-slate-900/40 border border-white/5 rounded-2xl p-6 text-xs text-slate-300 space-y-4 max-h-96 overflow-y-auto leading-relaxed">
-        <p class="font-bold text-slate-100">1. Data We Do Not Collect</p>
+      <div class="bg-zinc-950 border-2 border-white p-6 text-xs text-zinc-400 space-y-4 max-h-96 overflow-y-auto leading-relaxed shadow-[4px_4px_0_rgba(255,255,255,0.05)] font-mono">
+        <p class="font-bold text-white uppercase tracking-wide">1. Data We Do Not Collect</p>
         <p>We do not collect any personal identifier information. No email addresses, phone numbers, IP records, or location histories are gathered or stored on servers.</p>
-        <p class="font-bold text-slate-100">2. Wallet Addresses & Public Records</p>
+        <p class="font-bold text-white uppercase tracking-wide">2. Wallet Addresses & Public Records</p>
         <p>Your public wallet address is parsed to display scores, active balances, and verify token allowances. When participating in ranked challenges, the scores, entries, and rewards are written directly to Celo Mainnet, which is an immutable public ledger.</p>
-        <p class="font-bold text-slate-100">3. Local Storage</p>
+        <p class="font-bold text-white uppercase tracking-wide">3. Local Storage</p>
         <p>We utilize client-side localStorage to persist user preferences (such as selected token, personal high scores, tutorial-seen flag, and win-rate statistics) to avoid unnecessary blockchain calls. No external trackers are active.</p>
-        <p class="font-bold text-slate-100">4. Security</p>
+        <p class="font-bold text-white uppercase tracking-wide">4. Security</p>
         <p>Since we do not store private keys or custody any tokens, you are solely responsible for keeping your wallet credential safe inside MiniPay.</p>
       </div>
 
-      <button onclick="showView('lobby')" class="w-full py-3 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-mono rounded-lg transition-all min-h-[44px]">
+      <button onclick="showView('lobby')" class="w-full py-4 bg-transparent hover:bg-zinc-900 text-white border-2 border-white text-xs font-mono font-black uppercase tracking-widest transition-all cursor-pointer select-none min-h-[44px]">
         Back to Lobby
       </button>
     </section>
 
     <!-- MODAL: Join Room Code Input -->
-    <div id="join-room-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-fade-in">
-      <div class="w-full max-w-sm bg-slate-900 border border-white/10 rounded-2xl p-6 space-y-4 shadow-2xl">
-        <h3 class="text-lg font-bold font-title text-white">Join 1v1 Room</h3>
-        <p class="text-xs text-slate-400">Enter the 6-character room code shared by your opponent.</p>
-        <input type="text" id="room-code-input" placeholder="e.g. A4F9E2" class="w-full bg-slate-950 border border-white/10 p-3 rounded-lg text-white text-center font-mono font-bold tracking-widest text-lg uppercase focus:border-indigo-500 focus:outline-none" maxlength="6">
+    <div id="join-room-modal" class="hidden fixed inset-0 bg-black/95 z-50 flex items-center justify-center p-4">
+      <div class="w-full max-w-sm bg-zinc-950 border-2 border-white p-6 space-y-6 shadow-[8px_8px_0_rgba(255,255,255,0.15)] animate-fade-in">
+        <div>
+          <h3 class="text-lg font-black font-title text-white uppercase tracking-wider">Join 1v1 Room</h3>
+          <p class="text-xs text-zinc-500 font-mono uppercase tracking-widest mt-1">Enter the 6-character room code</p>
+        </div>
+        <input type="text" id="room-code-input" placeholder="e.g. A4F9E2" class="w-full bg-zinc-900 border-2 border-white p-4 text-white text-center font-mono font-bold tracking-[0.3em] text-2xl uppercase focus:outline-none placeholder-zinc-700" maxlength="6">
         <div class="flex gap-2">
-          <button onclick="closeJoinRoomModal()" class="flex-1 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-mono rounded-lg transition-all min-h-[44px]">
+          <button onclick="closeJoinRoomModal()" class="flex-1 py-3 bg-transparent hover:bg-zinc-900 text-white border border-white text-xs font-mono font-bold uppercase tracking-wider cursor-pointer select-none">
             Cancel
           </button>
-          <button onclick="submitJoinRoom()" class="flex-1 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-mono rounded-lg font-bold transition-all min-h-[44px]">
+          <button onclick="submitJoinRoom()" class="flex-1 py-3 bg-white hover:bg-zinc-200 text-black text-xs font-mono font-black uppercase tracking-wider cursor-pointer select-none">
             Join Room
           </button>
         </div>
@@ -557,16 +563,18 @@
     </div>
 
     <!-- MODAL: Room Created Share -->
-    <div id="share-room-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div class="w-full max-w-sm bg-slate-900 border border-white/10 rounded-2xl p-6 space-y-4 text-center shadow-2xl">
-        <h3 class="text-lg font-bold font-title text-white">Room Created!</h3>
-        <p class="text-xs text-slate-400">Share this 6-character room code with your opponent to initiate the on-chain match:</p>
-        <div id="created-code-box" class="py-4 bg-slate-950 rounded-xl font-mono text-3xl font-bold tracking-widest text-purple-400 border border-white/5 animate-pulse">
+    <div id="share-room-modal" class="hidden fixed inset-0 bg-black/95 z-50 flex items-center justify-center p-4">
+      <div class="w-full max-w-sm bg-zinc-950 border-2 border-white p-6 space-y-6 text-center shadow-[8px_8px_0_rgba(255,255,255,0.15)]">
+        <div class="space-y-1">
+          <h3 class="text-lg font-black font-title text-white uppercase tracking-wider">Room Created!</h3>
+          <p class="text-xs text-zinc-500 font-mono uppercase tracking-widest">Share this 6-character room code:</p>
+        </div>
+        <div id="created-code-box" class="py-5 bg-zinc-900 border-2 border-dashed border-white font-mono text-4xl font-black tracking-[0.2em] text-white select-all">
           ------
         </div>
-        <p class="text-[10px] text-slate-500">Waiting for opponent to join via contract approval...</p>
+        <p class="text-[10px] text-zinc-500 font-mono uppercase tracking-wider">Waiting for opponent to join via contract approval...</p>
         <div class="flex gap-2">
-          <button onclick="closeShareModal()" class="w-full py-2.5 bg-red-600/15 hover:bg-red-600/30 text-red-400 text-xs font-mono rounded-lg transition-all border border-red-500/10 min-h-[44px]">
+          <button onclick="closeShareModal()" class="w-full py-3 bg-zinc-900 hover:bg-zinc-800 text-zinc-400 text-xs font-mono border border-white/20 uppercase tracking-widest cursor-pointer select-none">
             Cancel & refund
           </button>
         </div>
@@ -574,38 +582,38 @@
     </div>
 
     <!-- MODAL: Game Over Splash Screen Overlay -->
-    <div id="gameover-modal" class="hidden fixed inset-0 bg-black/90 backdrop-blur-md z-50 flex items-center justify-center p-4">
-      <div class="w-full max-w-md bg-slate-900 border border-white/10 rounded-3xl p-6 text-center space-y-6 shadow-2xl">
+    <div id="gameover-modal" class="hidden fixed inset-0 bg-black/95 z-50 flex items-center justify-center p-4">
+      <div class="w-full max-w-md bg-zinc-950 border-2 border-white p-6 text-center space-y-6 shadow-[8px_8px_0_rgba(255,255,255,0.15)] animate-fade-in">
         <div class="space-y-2">
-          <span class="text-2xl">👾</span>
-          <h3 class="text-3xl font-bold font-title text-red-500">GAME OVER</h3>
-          <p id="gameover-desc" class="text-xs text-slate-400 font-mono">You cleared 12 rows</p>
+          <span class="text-3xl select-none">👾</span>
+          <h3 class="text-3xl font-black font-title text-white uppercase tracking-wide">GAME OVER</h3>
+          <p id="gameover-desc" class="text-xs text-zinc-500 font-mono uppercase tracking-widest">You cleared 12 rows</p>
         </div>
         
-        <div class="bg-slate-950/80 rounded-2xl p-4 border border-white/5 grid grid-cols-2 gap-4 font-mono text-xs text-left">
-          <div>
-            <span class="text-slate-500">YOUR SCORE</span>
-            <div id="go-score" class="text-xl font-bold text-white">0</div>
+        <div class="bg-zinc-900 p-4 border border-white/15 grid grid-cols-2 gap-4 font-mono text-xs text-left">
+          <div class="border-r border-white/10 pr-2">
+            <span class="text-[9px] text-zinc-500 uppercase tracking-widest font-bold">YOUR SCORE</span>
+            <div id="go-score" class="text-xl font-black text-white mt-1">0</div>
           </div>
-          <div>
-            <span class="text-slate-500">LINES CLEARED</span>
-            <div id="go-lines" class="text-xl font-bold text-white">0</div>
+          <div class="pl-2">
+            <span class="text-[9px] text-zinc-500 uppercase tracking-widest font-bold">LINES CLEARED</span>
+            <div id="go-lines" class="text-xl font-black text-white mt-1">0</div>
           </div>
-          <div>
-            <span class="text-slate-500">HIGH SCORE</span>
-            <div id="go-high" class="text-xl font-bold text-indigo-400">0</div>
+          <div class="border-t border-r border-white/10 pt-3 pr-2 mt-1">
+            <span class="text-[9px] text-zinc-500 uppercase tracking-widest font-bold">HIGH SCORE</span>
+            <div id="go-high" class="text-xl font-black text-white mt-1">0</div>
           </div>
-          <div>
-            <span class="text-slate-500">STAKED PAYOUT</span>
-            <div id="go-payout" class="text-xl font-bold text-green-400">PENDING</div>
+          <div class="border-t border-white/10 pt-3 pl-2 mt-1">
+            <span class="text-[9px] text-zinc-500 uppercase tracking-widest font-bold">STAKED PAYOUT</span>
+            <div id="go-payout" class="text-xl font-black text-white mt-1">PENDING</div>
           </div>
         </div>
 
         <div class="flex flex-col gap-2">
-          <button id="btn-play-again" class="py-3 bg-purple-600 hover:bg-purple-500 text-white font-mono text-xs font-bold rounded-xl transition-all min-h-[44px]" onclick="replayGame()">
+          <button id="btn-play-again" class="py-3 bg-white hover:bg-zinc-200 text-black font-mono text-xs font-black uppercase tracking-widest cursor-pointer select-none" onclick="replayGame()">
             Play Again
           </button>
-          <button class="py-3 bg-slate-800 hover:bg-slate-700 text-slate-200 font-mono text-xs rounded-xl transition-all min-h-[44px]" onclick="showView('lobby')">
+          <button class="py-3 bg-transparent hover:bg-zinc-900 text-white border border-white font-mono text-xs font-bold uppercase tracking-widest cursor-pointer select-none" onclick="showView('lobby')">
             Back to Lobby
           </button>
         </div>
@@ -615,14 +623,14 @@
   </main>
 
   <!-- Global Footer -->
-  <footer id="app-footer" class="border-t border-white/5 bg-slate-950/20 py-4 text-center text-xs text-slate-500 space-y-1">
-    <div>Gridlock © 2026 · Built for Celo MiniPay</div>
-    <div class="flex justify-center gap-3">
-      <button class="hover:text-slate-300 transition-all" onclick="showView('support')">Support & FAQ</button>
-      <span>·</span>
-      <button class="hover:text-slate-300 transition-all" onclick="showView('terms')">Terms of Service</button>
-      <span>·</span>
-      <button class="hover:text-slate-300 transition-all" onclick="showView('privacy')">Privacy Policy</button>
+  <footer id="app-footer" class="border-t-2 border-white/10 bg-zinc-950 py-6 text-center text-xs text-zinc-500 space-y-2">
+    <div class="font-mono uppercase tracking-widest text-[10px] text-zinc-400 font-bold">Gridlock © 2026 · Built for Celo MiniPay</div>
+    <div class="flex justify-center gap-4 text-[10px] font-mono uppercase tracking-wider">
+      <button class="hover:text-white transition-all cursor-pointer font-bold" onclick="showView('support')">Support & FAQ</button>
+      <span class="text-zinc-700 select-none">·</span>
+      <button class="hover:text-white transition-all cursor-pointer font-bold" onclick="showView('terms')">Terms of Service</button>
+      <span class="text-zinc-700 select-none">·</span>
+      <button class="hover:text-white transition-all cursor-pointer font-bold" onclick="showView('privacy')">Privacy Policy</button>
     </div>
   </footer>
 

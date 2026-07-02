@@ -1,0 +1,6 @@
+{
+  "name": "Gridlock",
+  "description": "Competitive blockchain-powered block battle game on Celo with adaptive AI bot warmup, timed blitz matches, and real-time multiplayer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
